@@ -1,0 +1,30 @@
+//E-Commerce Product Management Database
+// CREATE TABLE
+CREATE TABLE IF NOT EXISTS products (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    price REAL NOT NULL CHECK (price >= 0),
+    quantity INTEGER NOT NULL CHECK (quantity >= 0)
+);
+
+// INSERT DATA
+INSERT INTO products (id, name, price, quantity) VALUES (1, 'Laptop', 50000, 10);
+INSERT INTO products (id, name, price, quantity) VALUES (2, 'Mobile', 20000, 20);
+INSERT INTO products (id, name, price, quantity) VALUES (3, 'Headphones', 1500, 50);
+
+// READ DATA
+SELECT * FROM products;
+SELECT * FROM products WHERE id = 1;
+SELECT * FROM products WHERE name LIKE '%phone%';
+
+// UPDATE DATA
+UPDATE products
+SET name = 'Gaming Laptop', price = 70000, quantity = 5
+WHERE id = 1;
+
+UPDATE products
+SET price = 18000
+WHERE id = 2;
+
+// DELETE DATA
+DELETE FROM products WHERE id = 3;
